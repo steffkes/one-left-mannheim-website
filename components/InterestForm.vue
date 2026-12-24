@@ -120,7 +120,9 @@ async function contactForm() {
           </div>
         </div>
 
-        <div class="field mt-6">
+        <div class="field">
+          <!-- leere Beschriftung: Button am Desktop auf Höhe des Eingabefelds daneben -->
+          <span class="label is-hidden-mobile" aria-hidden="true">&nbsp;</span>
           <button
             type="submit"
             class="button is-primary is-fullwidth"
