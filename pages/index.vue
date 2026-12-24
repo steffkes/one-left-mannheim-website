@@ -2,9 +2,9 @@
 const { strecke, takt } = await useEvent();
 
 const fakten = [
-  { zahl: String(strecke.etagen), text: "Etagen" },
-  { zahl: String(strecke.stufen), text: "Stufen pro Runde" },
-  { zahl: "1", text: "bleibt übrig" },
+  { heading: "Etagen", title: String(strecke.etagen) },
+  { heading: "Stufen pro Runde", title: String(strecke.stufen) },
+  { heading: "Bleibt übrig", title: "1" },
 ];
 </script>
 
@@ -23,15 +23,10 @@ const fakten = [
         eine:r steht.
       </p>
 
-      <div class="columns is-mobile is-gapless fakten mb-5">
-        <div v-for="f in fakten" :key="f.text" class="column has-text-centered">
-          <p class="fakt-zahl">{{ f.zahl }}</p>
-          <p class="fakt-text">{{ f.text }}</p>
-        </div>
-      </div>
+      <FaktenLeiste :fakten="fakten" class="mb-5" />
 
       <p class="mb-6">
-        <a href="#mitmachen" class="button is-medium is-fullwidth cta">
+        <a href="#mitmachen" class="button is-primary is-medium is-fullwidth">
           Ich bin dabei!
         </a>
       </p>
@@ -55,27 +50,35 @@ const fakten = [
         </div>
       </div>
 
-      <div class="columns is-mobile bilder mb-5">
-        <figure class="column">
-          <img
-            src="/images/turm/himmel.jpg"
-            alt="Der gläserne Victoria-Turm vor blauem Himmel"
-            loading="lazy"
-          />
-          <figcaption class="has-text-grey-dark is-size-7">
-            {{ strecke.etagen }} Etagen. Von unten sieht er höher aus.
-          </figcaption>
-        </figure>
-        <figure class="column">
-          <img
-            src="/images/turm/sonnenaufgang.jpg"
-            alt="Der Victoria-Turm bei Sonnenaufgang, dahinter Mannheim"
-            loading="lazy"
-          />
-          <figcaption class="has-text-grey-dark is-size-7">
-            Von oben auch.
-          </figcaption>
-        </figure>
+      <div class="fixed-grid has-2-cols mb-5">
+        <div class="grid">
+          <figure class="cell">
+            <div class="image is-3by4">
+              <Foto
+                src="/images/turm/himmel.jpg"
+                :breite="1000"
+                alt="Der gläserne Victoria-Turm vor blauem Himmel"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="has-text-grey is-size-7 mt-1">
+              {{ strecke.etagen }} Etagen. Von unten sieht er höher aus.
+            </figcaption>
+          </figure>
+          <figure class="cell">
+            <div class="image is-3by4">
+              <Foto
+                src="/images/turm/sonnenaufgang.jpg"
+                :breite="1000"
+                alt="Der Victoria-Turm bei Sonnenaufgang, dahinter Mannheim"
+                loading="lazy"
+              />
+            </div>
+            <figcaption class="has-text-grey is-size-7 mt-1">
+              Von oben auch.
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       <h2 class="title is-3 mt-6">Die Zeit wird knapp</h2>
@@ -89,7 +92,7 @@ const fakten = [
       <TaktTreppe class="mb-5" />
 
       <p class="mb-6">
-        <NuxtLink to="/regeln" class="button is-fullwidth is-dark is-outlined">
+        <NuxtLink to="/regeln" class="button is-primary is-outlined is-fullwidth">
           Die Regeln
         </NuxtLink>
       </p>
@@ -120,6 +123,7 @@ const fakten = [
 
   <ImageSection
     url="/images/turm/bahnhof.jpg"
+    url-mobil="/images/turm/bahnhof-960.jpg"
     :position="{ y: 50 }"
     :ratio="3 / 2"
   >
@@ -133,17 +137,29 @@ const fakten = [
       </p>
     </div>
 
-    <div class="galerie quadrat mb-5">
-      <img
-        src="/images/turm/stadt.jpg"
-        alt="Der Victoria-Turm am Morgen, im Hintergrund Mannheim mit dem Fernmeldeturm"
-        loading="lazy"
-      />
-      <img
-        src="/images/turm/abend.jpg"
-        alt="Die gläserne Fassade des Victoria-Turms im Abendlicht"
-        loading="lazy"
-      />
+    <div class="fixed-grid has-2-cols mb-5">
+      <div class="grid">
+        <figure class="cell">
+          <div class="image is-square">
+            <Foto
+              src="/images/turm/stadt.jpg"
+              :breite="1000"
+              alt="Der Victoria-Turm am Morgen, im Hintergrund Mannheim mit dem Fernmeldeturm"
+              loading="lazy"
+            />
+          </div>
+        </figure>
+        <figure class="cell">
+          <div class="image is-square">
+            <Foto
+              src="/images/turm/abend.jpg"
+              :breite="900"
+              alt="Die gläserne Fassade des Victoria-Turms im Abendlicht"
+              loading="lazy"
+            />
+          </div>
+        </figure>
+      </div>
     </div>
 
     <h2 id="mitmachen" class="title is-3 mt-6">Bist du die:der Letzte?</h2>
@@ -160,26 +176,27 @@ const fakten = [
 </template>
 
 <style scoped>
+/* Nur, was Bulma nicht mitbringt */
 .claim {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--schrift-marke);
   font-weight: 800;
   text-transform: uppercase;
   font-size: clamp(2.2rem, 9vw, 3.6rem);
   line-height: 0.95;
-  color: #000;
+  color: var(--marke);
 }
 
 .runde {
   list-style: none;
   margin: 0;
   counter-reset: runde;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--schrift-marke);
   font-size: 1.4rem;
 }
 
 .runde li {
   counter-increment: runde;
-  border-bottom: 2px solid #000;
+  border-bottom: 2px solid var(--marke);
   padding: 0.3rem 0;
 }
 
@@ -195,70 +212,19 @@ const fakten = [
   margin-right: 0.4rem;
 }
 
-.fakten {
-  border-top: 3px solid #000;
-  border-bottom: 3px solid #000;
-  padding: 0.75rem 0;
-}
-
-.fakt-zahl {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-size: clamp(2rem, 10vw, 3rem);
-  white-space: nowrap;
-  font-weight: 800;
-  line-height: 1;
-  color: #000;
-}
-
-.fakt-text {
-  font-size: 0.8rem;
-  color: #6b6b6b;
-}
-
-.cta {
-  background: #000;
-  border-color: #000;
-  color: #fff;
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.cta:hover {
-  background: #262626;
-  color: #fff;
-}
-
 .diagramm {
-  color: #000;
+  color: var(--marke);
   max-width: 260px;
   margin: 0 auto;
 }
 
-.bilder {
-  max-width: 480px;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.bilder img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-}
-
-.bilder figcaption {
-  margin-top: 0.25rem;
-}
-
+/* Nachtversion: in beiden Modi weiß auf schwarz */
 .nacht {
   background: #000;
 }
 
 .nacht .content,
-.nacht .content strong {
+.nacht .title {
   color: #fff;
 }
 
@@ -269,22 +235,9 @@ const fakten = [
   color: #fff;
 }
 
-.galerie {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.5rem;
-}
-
-.galerie img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: 3 / 4;
+.image img {
   object-fit: cover;
-}
-
-.galerie.quadrat img {
-  aspect-ratio: 1 / 1;
+  height: 100%;
 }
 
 #mitmachen {

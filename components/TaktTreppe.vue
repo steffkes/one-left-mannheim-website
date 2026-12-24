@@ -30,7 +30,7 @@ const stunden = stundenplan(takt);
 
 <style scoped>
 .takt-treppe {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--schrift-marke);
   margin: 0;
 }
 
@@ -40,12 +40,12 @@ const stunden = stundenplan(takt);
   gap: 3px;
   height: 11rem;
   margin-top: 1.8rem;
-  border-bottom: 3px solid #000;
+  border-bottom: 3px solid var(--marke);
 }
 
 .stufe {
   flex: 1;
-  background: #000;
+  background: var(--marke);
   position: relative;
   min-height: 2px;
 }
@@ -59,7 +59,7 @@ const stunden = stundenplan(takt);
   font-weight: 800;
   font-size: clamp(0.75rem, 2.6vw, 1.1rem);
   line-height: 1.4;
-  color: #000;
+  color: var(--marke);
 }
 
 .achse {
@@ -68,7 +68,7 @@ const stunden = stundenplan(takt);
   font-size: 0.8rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #6b6b6b;
+  color: var(--bulma-text-weak);
   margin-top: 0.3rem;
 }
 

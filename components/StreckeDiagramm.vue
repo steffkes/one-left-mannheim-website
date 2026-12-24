@@ -64,7 +64,7 @@ const { strecke } = await useEvent();
 }
 
 .label {
-  font-family: "Barlow Condensed", "Arial Narrow", sans-serif;
+  font-family: var(--schrift-marke);
   font-weight: 600;
   font-size: 34px;
   letter-spacing: 0.08em;
