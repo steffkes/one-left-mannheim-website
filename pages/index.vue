@@ -85,8 +85,8 @@ const fakten = [
 
       <p class="is-size-5 mb-5">
         Erste Stunde: {{ takt.ersterTakt }} Minuten pro Runde. Jede Stunde
-        {{ takt.kuerzerProStunde }} weniger, bis {{ takt.minTakt }}. Wer nicht
-        rechtzeitig zurück ist, ist raus.
+        {{ takt.kuerzerProStunde }} weniger. Wer nicht rechtzeitig zurück ist,
+        ist raus.
       </p>
 
       <TaktTreppe class="mb-5" />

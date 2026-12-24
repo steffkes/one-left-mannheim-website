@@ -5,10 +5,8 @@
 // - Hours count by clock time from the start, not by the number of rounds.
 // - Each gap uses the interval of the hour in which it begins, even if it
 //   crosses into the next hour (e.g. 11:56 -> 12:24 is still 28 min).
-// - The interval never goes below `minTakt`: from then on it stays there and
-//   the race goes on until only one is left. There is no end time, so the plan
-//   is cut off after `stunden` hours.
-// - Without a `minTakt` the plan stops when the interval would reach 0.
+// - There is no end time: the plan stops when the interval would go below
+//   `minTakt`, or reach 0 if no `minTakt` is given.
 //
 // Returns one entry per round: { runde, start, takt, stunde } with `start`
 // in minutes after the start of the first round.
@@ -16,15 +14,14 @@ export function rundenplan({
   ersterTakt = 30,
   kuerzerProStunde = 2,
   minTakt = 0,
-  stunden = 24,
 } = {}) {
   const runden = [];
   let start = 0;
 
-  while (start < stunden * 60) {
+  while (true) {
     const stunde = Math.floor(start / 60);
-    const takt = Math.max(ersterTakt - kuerzerProStunde * stunde, minTakt);
-    if (takt <= 0) break;
+    const takt = ersterTakt - kuerzerProStunde * stunde;
+    if (takt <= 0 || takt < minTakt) break;
     runden.push({ runde: runden.length + 1, start, takt, stunde });
     start += takt;
   }
