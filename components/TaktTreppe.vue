@@ -1,7 +1,20 @@
 <script setup>
-// Time per round, hour by hour: 15 bars that step down like a staircase
+// Time per round, one bar per hour, stepping down like a staircase
 const { takt } = await useEvent();
-const stunden = stundenplan(takt);
+
+const stunden = [];
+for (let h = 0; ; h++) {
+  const t = takt.ersterTakt - takt.kuerzerProStunde * h;
+  if (t < takt.minTakt) break;
+  stunden.push({ stunde: h, takt: t });
+}
+
+// From 100 % (left) to 40 % (right) of the brand colour. On white that is
+// #000 to #999; mixed from --marke so the bars stay visible in dark mode.
+const farbe = (i) => {
+  const anteil = 100 - (60 * i) / (stunden.length - 1);
+  return `color-mix(in srgb, var(--marke) ${anteil}%, transparent)`;
+};
 </script>
 
 <template>
@@ -9,22 +22,24 @@ const stunden = stundenplan(takt);
     <div
       class="stufen"
       role="img"
-      :aria-label="`Zeit pro Runde: in der ersten Stunde ${takt.ersterTakt} Minuten, jede Stunde ${takt.kuerzerProStunde} weniger, in der letzten nur noch ${stunden.at(-1).takt} Minuten`"
+      :aria-label="`Zeit pro Runde, ein Balken pro Stunde: in der ersten Stunde ${takt.ersterTakt} Minuten, jede Stunde ${takt.kuerzerProStunde} weniger, bis ${stunden.at(-1).takt} Minuten in der ${stunden.length}. Stunde`"
     >
       <div
-        v-for="s in stunden"
+        v-for="(s, i) in stunden"
         :key="s.stunde"
         class="stufe"
-        :style="{ height: (s.takt / takt.ersterTakt) * 100 + '%' }"
+        :style="{
+          height: (s.takt / takt.ersterTakt) * 100 + '%',
+          background: farbe(i),
+        }"
       >
         <span class="wert">{{ s.takt }}</span>
       </div>
     </div>
     <div class="achse" aria-hidden="true">
-      <span>1. Stunde</span>
-      <span>{{ stunden.length }}. Stunde</span>
+      <span v-for="s in stunden" :key="s.stunde">{{ s.stunde + 1 }}.</span>
     </div>
-    <figcaption>Minuten pro Runde</figcaption>
+    <figcaption>Ein Balken = eine Stunde · Zahl = Minuten pro Runde</figcaption>
   </figure>
 </template>
 
@@ -45,7 +60,6 @@ const stunden = stundenplan(takt);
 
 .stufe {
   flex: 1;
-  background: var(--marke);
   position: relative;
   min-height: 2px;
 }
@@ -64,12 +78,15 @@ const stunden = stundenplan(takt);
 
 .achse {
   display: flex;
-  justify-content: space-between;
+  gap: 3px;
   font-size: 0.8rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
   color: var(--bulma-text-weak);
   margin-top: 0.3rem;
+}
+
+.achse span {
+  flex: 1;
+  text-align: center;
 }
 
 figcaption {
@@ -77,6 +94,7 @@ figcaption {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   text-align: center;
+  text-wrap: balance;
   margin-top: 0.25rem;
 }
 </style>

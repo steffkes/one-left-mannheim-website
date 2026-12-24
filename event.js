@@ -43,4 +43,5 @@ export const strecke = {
 export const takt = {
   ersterTakt: 30, // minutes
   kuerzerProStunde: 2, // minutes
+  minTakt: 10, // minutes, the interval never goes below this
 };
