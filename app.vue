@@ -89,18 +89,14 @@ useHead({
 .hero-column .hero-logo img {
   filter: none;
 }
-/* Mobil steht das Logo oben links im freien Himmel statt unten auf der Fassade.
-   Das Foto ist dafür größer als die Spalte: Turm nach rechts, Baum aus dem Bild */
+/* Mobil größerer Ausschnitt: Der Turm rückt nach rechts, das Logo steht wie auf allen
+   Seiten unten links und hat dort freien Himmel hinter sich */
 @media screen and (max-width: 1023px) {
   :root .hero-column {
     --logo-hoehe: min(64px, 17vw);
   }
   .hero-column .hero-image {
-    background-size: 136% auto;
-  }
-  .hero-column .hero-brand {
-    top: 1.5rem;
-    bottom: auto;
+    background-size: 178% auto;
   }
 }
 
