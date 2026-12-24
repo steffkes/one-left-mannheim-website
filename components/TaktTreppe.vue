@@ -55,7 +55,6 @@ const farbe = (i) => {
   gap: 3px;
   height: 11rem;
   margin-top: 1.8rem;
-  border-bottom: 3px solid var(--marke);
 }
 
 .stufe {
