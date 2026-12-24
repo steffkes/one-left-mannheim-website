@@ -26,7 +26,11 @@ function pageUrl(event: H3Event) {
   return getRequestURL(event).origin;
 }
 
+// Ziel in Airtable: runtimeConfig.interest in der nuxt.config.ts,
+// Zugang: AIRTABLE_API_KEY in der Umgebung
 export default defineEventHandler(async (event) => {
+  const { interest } = useRuntimeConfig(event);
+
   const result = Schema.safeParse(await readBody(event));
 
   if (!result.success) {
@@ -43,8 +47,8 @@ export default defineEventHandler(async (event) => {
 
   try {
     await new Airtable()
-      .base("appNZZJx2wyLsROCg")
-      .table("tblkn6qNqYB98nImM")
+      .base(interest.base)
+      .table(interest.table)
       .create({ ...data, url: pageUrl(event) });
 
     return setResponseStatus(event, 202);

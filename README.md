@@ -12,3 +12,12 @@ Gerüst, Navigation, Footer und gemeinsame Bausteine kommen von dort, Abweichung
 ```bash
 docker compose up app   # http://localhost:7500
 ```
+
+## Formular in den Layer verschieben
+
+`InterestForm` ist so gebaut, dass es ohne Änderung umziehen kann:
+
+1. `components/InterestForm.vue` und `server/api/interest.post.ts` unter gleichem Pfad in den Layer legen und hier löschen
+   (eine gleichnamige Datei im Projekt verdeckt sonst die des Layers).
+2. `airtable` und `zod` aus der `package.json` hier in die des Layers übernehmen.
+3. `runtimeConfig.interest` bleibt im Projekt, ebenso `AIRTABLE_API_KEY` in der Umgebung.

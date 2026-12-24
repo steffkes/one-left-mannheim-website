@@ -1,5 +1,5 @@
 <script setup>
-const { strecke, takt } = await useEvent();
+const { event, subline, strecke, takt } = await useEvent();
 
 const fakten = [
   { heading: "Etagen", title: String(strecke.etagen) },
@@ -148,7 +148,12 @@ const fakten = [
         melden uns per WhatsApp – und nur dafür ツ
       </p>
 
-      <InterestForm />
+      <InterestForm
+        :event="event"
+        :subline="subline"
+        :texte="{ dankeTitel: 'Danke, du stehst auf der Liste.' }"
+        farbe="is-primary"
+      />
     </div>
   </ImageSection>
 </template>

@@ -17,6 +17,13 @@ export default defineNuxtConfig({
     ? []
     : // Gerüst und Bausteine der Wettkampfseiten (main enthält nur den Footer)
       [["github:steffkes/competitions-layer#competitions-template", { install: true }]],
+  runtimeConfig: {
+    // Airtable-Tabelle „Interessenten“ für das Formular, gemeinsam mit Eskalation Frankfurt und Essen
+    interest: {
+      base: "appNZZJx2wyLsROCg",
+      table: "tblkn6qNqYB98nImM",
+    },
+  },
   modules: ["@nuxtjs/plausible"],
   plausible: {
     domain: new URL(event.url).hostname.replace(/^www\./, ""),
