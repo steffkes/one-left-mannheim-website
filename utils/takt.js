@@ -1,19 +1,18 @@
 // "Shrinking intervals": a new round starts every `ersterTakt` minutes; for
 // each full hour after the start the interval gets `kuerzerProStunde` minutes
-// shorter (hour 0 = 30, hour 1 = 28, ... hour 10 = 10).
+// shorter (hour 0 = 30, hour 1 = 28, ... hour 14 = 2).
 //
 // - Hours count by clock time from the start, not by the number of rounds.
 // - Each gap uses the interval of the hour in which it begins, even if it
 //   crosses into the next hour (e.g. 11:56 -> 12:24 is still 28 min).
-// - There is no end time: the plan stops when the interval would go below
-//   `minTakt`, or reach 0 if no `minTakt` is given.
+// - There is no end time: the plan stops on its own when the interval would
+//   reach 0.
 //
 // Returns one entry per round: { runde, start, takt, stunde } with `start`
 // in minutes after the start of the first round.
 export function rundenplan({
   ersterTakt = 30,
   kuerzerProStunde = 2,
-  minTakt = 0,
 } = {}) {
   const runden = [];
   let start = 0;
@@ -21,7 +20,7 @@ export function rundenplan({
   while (true) {
     const stunde = Math.floor(start / 60);
     const takt = ersterTakt - kuerzerProStunde * stunde;
-    if (takt <= 0 || takt < minTakt) break;
+    if (takt <= 0) break;
     runden.push({ runde: runden.length + 1, start, takt, stunde });
     start += takt;
   }

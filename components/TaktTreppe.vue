@@ -1,11 +1,12 @@
 <script setup>
-// Time per round, one bar per hour, stepping down like a staircase
+// Time per round, one bar per hour, stepping down like a staircase. Shows the
+// hours down to `grafikBis`; the race itself goes on the same way after that.
 const { takt } = await useEvent();
 
 const stunden = [];
 for (let h = 0; ; h++) {
   const t = takt.ersterTakt - takt.kuerzerProStunde * h;
-  if (t < takt.minTakt) break;
+  if (t < takt.grafikBis) break;
   stunden.push({ stunde: h, takt: t });
 }
 
@@ -22,7 +23,7 @@ const farbe = (i) => {
     <div
       class="stufen"
       role="img"
-      :aria-label="`Zeit pro Runde, ein Balken pro Stunde: in der ersten Stunde ${takt.ersterTakt} Minuten, jede Stunde ${takt.kuerzerProStunde} weniger, bis ${stunden.at(-1).takt} Minuten in der ${stunden.length}. Stunde`"
+      :aria-label="`Zeit pro Runde, ein Balken pro Stunde: in der ersten Stunde ${takt.ersterTakt} Minuten, jede Stunde ${takt.kuerzerProStunde} weniger; gezeigt sind die ersten ${stunden.length} Stunden`"
     >
       <div
         v-for="(s, i) in stunden"

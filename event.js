@@ -43,5 +43,7 @@ export const strecke = {
 export const takt = {
   ersterTakt: 30, // minutes
   kuerzerProStunde: 2, // minutes
-  minTakt: 10, // minutes, the interval never goes below this
+  // only for the chart on the site: it shows the hours down to this interval,
+  // the race itself keeps getting faster
+  grafikBis: 10, // minutes
 };
