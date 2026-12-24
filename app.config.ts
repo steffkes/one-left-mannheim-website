@@ -3,8 +3,11 @@
 export default defineAppConfig({
   competition: {
     hero: {
-      // Mobil weiter oben, damit die Turmspitze im Bild bleibt
-      position: { mobil: "50% 30%", desktop: "50% 50%" },
+      // Turm neben dem Logo: mobil rechts davon (Zoom dazu in app.vue), Desktop links davon
+      position: { mobil: "0% 0%", desktop: "65% 50%" },
+      // Schwarzes Logo auf hellem Himmel, braucht keinen Verlauf
+      verlauf: { mobil: false, desktop: false },
+      schrift: { mobil: "dunkel", desktop: "dunkel" },
     },
 
     navigation: [

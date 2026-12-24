@@ -85,6 +85,25 @@ useHead({
   letter-spacing: 0.06em;
 }
 
+/* Schwarzes Logo: der Schatten aus dem Layer ist für weiße Logos gedacht */
+.hero-column .hero-logo img {
+  filter: none;
+}
+/* Mobil steht das Logo oben links im freien Himmel statt unten auf der Fassade.
+   Das Foto ist dafür größer als die Spalte: Turm nach rechts, Baum aus dem Bild */
+@media screen and (max-width: 1023px) {
+  :root .hero-column {
+    --logo-hoehe: min(64px, 17vw);
+  }
+  .hero-column .hero-image {
+    background-size: 136% auto;
+  }
+  .hero-column .hero-brand {
+    top: 1.5rem;
+    bottom: auto;
+  }
+}
+
 /* Links sind nicht farbig, also unterstreichen */
 .content a:not(.button) {
   text-decoration: underline;
