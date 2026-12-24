@@ -99,28 +99,6 @@ const fakten = [
     </div>
   </section>
 
-  <section class="section nacht has-text-white">
-    <div class="container is-max-desktop">
-      <div class="columns is-vcentered">
-        <div class="column is-5">
-          <OneLeftMark
-            levels
-            cut="#000"
-            class="nacht-mark"
-            label="Das One-Left-Zeichen bei Nacht: weiß auf schwarz, beide Treppenhäuser in 27 gläserne Etagen geteilt"
-          />
-        </div>
-        <div class="column content">
-          <h2 class="title is-3 has-text-white">Bis in die Nacht</h2>
-          <p class="is-size-5">
-            {{ strecke.etagen }} Etagen Glas und Licht. Draußen wird es dunkel.
-            Drinnen wird es leer.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <ImageSection
     url="/images/turm/bahnhof.jpg"
     url-mobil="/images/turm/bahnhof-960.jpg"
@@ -216,23 +194,6 @@ const fakten = [
   color: var(--marke);
   max-width: 260px;
   margin: 0 auto;
-}
-
-/* Nachtversion: in beiden Modi weiß auf schwarz */
-.nacht {
-  background: #000;
-}
-
-.nacht .content,
-.nacht .title {
-  color: #fff;
-}
-
-.nacht-mark {
-  width: 100%;
-  max-width: 220px;
-  margin: 0 auto;
-  color: #fff;
 }
 
 .image img {

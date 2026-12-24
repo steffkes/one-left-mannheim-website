@@ -1,6 +1,6 @@
 <script setup>
 // The mark with the course written around it: one round, counter-clockwise
-// from the bottom left. Same 300 × 500 grid as OneLeftMark.
+// from the bottom left. Same 300 × 500 grid as in public/images/logo.svg.
 const { strecke } = await useEvent();
 </script>
 
