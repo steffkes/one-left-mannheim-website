@@ -19,7 +19,9 @@ useHead({ title: "Regeln" });
           <li>
             <strong>Erste Stunde: alle {{ takt.ersterTakt }} Minuten ein
               Start.</strong>
-            Jede volle Stunde {{ takt.kuerzerProStunde }} Minuten weniger.
+            Jede volle Stunde {{ takt.kuerzerProStunde }} Minuten weniger – bis
+            {{ takt.minTakt }} Minuten. Dann bleibt es bei {{ takt.minTakt }},
+            bis nur noch eine:r übrig ist.
           </li>
           <li>
             <strong>Nicht zurück beim nächsten Start? Raus.</strong> Wer früher
